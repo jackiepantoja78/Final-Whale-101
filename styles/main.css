@@ -1,0 +1,327 @@
+@font-face {
+  font-family: "American Captain";
+  src: url("../fonts/American Captain.ttf");
+}
+:root {
+  --deep-blue: #0b3c5d;
+  --ocean-mid: #1d6f8a;
+  --seafoam-green: #7bc8b8;
+  --soft-sky: #dff1f6;
+  --sandy-beige: #f5efe6;
+  --text-dark: #102a3c;
+}
+
+body {
+  font-family: Arial;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  font-size: calc(90% + 0.3vw);
+  line-height: 1.5;
+  background: linear-gradient(
+    180deg,
+    var(--soft-sky) 0%,
+    var(--sandy-beige) 100%
+  );
+  color: var(--text-dark);
+}
+
+a {
+  font-weight: bold;
+}
+
+header {
+  background-image: linear-gradient(
+    135deg,
+    var(--deep-blue) 0%,
+    var(--ocean-mid) 65%,
+    var(--seafoam-green) 100%
+  );
+  color: #ffffff;
+  padding: 0.75rem 1.5rem;
+  text-align: center;
+}
+
+header h1 {
+  font-family: "American Captain", sans-serif;
+  font-size: 2em;
+}
+header h1,
+header h2 {
+  margin: 0.15rem 0;
+}
+header h2 {
+  font-size: 2vw;
+  color: var(--soft-sky);
+  font-style: italic;
+}
+main {
+  display: flex;
+  flex-direction: column;
+}
+
+section {
+  padding: 10px;
+  box-sizing: border-box;
+  line-height: 1.5;
+}
+section h2 {
+  color: var(--deep-blue);
+}
+section a:link,
+section a:visited {
+  color: var(--ocean-mid);
+}
+
+section a:hover,
+section a:focus {
+  color: var(--deep-blue);
+}
+section figure {
+  float: left;
+  margin: 0 1em 1em 0;
+}
+section figure img {
+  width: 100%;
+  max-width: 225px;
+}
+section figcaption {
+  font-size: 0.9em;
+  font-weight: bold;
+}
+aside {
+  border: 2px solid var(--seafoam-green);
+  border-radius: 10px;
+  height: fit-content;
+  padding: 10px;
+  box-sizing: border-box;
+  background-color: white;
+  border-left: 4px solid var(--seafoam-green);
+}
+aside h2 {
+  color: var(--ocean-mid);
+}
+
+aside ul {
+  line-height: 1.5;
+}
+
+aside a:link,
+aside a:visited {
+  color: var(--ocean-mid);
+}
+
+aside a:hover,
+aside a:focus {
+  color: var(--deep-blue);
+}
+aside li {
+  display: flex;
+  align-items: center;
+  margin-bottom: 0.75em;
+}
+aside li img {
+  width: 30px;
+  margin-right: 0.5em;
+}
+.menu {
+  display: flex;
+  flex-direction: column;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+}
+
+.menu li {
+  position: relative;
+}
+
+.menu a {
+  display: block;
+  padding: 0.5em 1em;
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+.menu .submenu {
+  display: none;
+  flex-direction: column;
+  list-style-type: none;
+  margin: 0;
+  padding: 0;
+  background-color: var(--ocean-mid);
+}
+
+.menu li:hover > .submenu {
+  display: flex;
+}
+
+.menu a.current {
+  border: 2px solid white;
+  border-radius: 5px;
+}
+
+nav {
+  background-color: var(--deep-blue);
+}
+nav a {
+  color: var(--soft-sky);
+}
+nav a:hover,
+nav a.current {
+  background-color: var(--seafoam-green);
+  color: var(--deep-blue);
+}
+
+footer {
+  background: linear-gradient(90deg, var(--deep-blue), var(--ocean-mid));
+  font-size: 0.8em;
+  text-align: center;
+  color: var(--sandy-beige);
+  padding: 1rem;
+}
+@media (min-width: 768px) {
+  main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    align-items: flex-start;
+  }
+  section {
+    flex: 2 1 60%;
+    min-width: 0;
+  }
+  aside {
+    flex: 1 1 25%;
+    min-width: 0;
+  }
+}
+@media (min-width: 1024px) {
+  main {
+    flex-direction: row;
+    flex-wrap: wrap;
+    justify-content: space-between;
+  }
+  .menu {
+    flex-direction: row;
+    justify-content: space-around;
+    flex-wrap: wrap;
+  }
+  .menu .submenu {
+    position: absolute;
+    left: 0;
+    top: 100%;
+    z-index: 1;
+  }
+}
+.menu > li:has(.submenu) > a::after {
+  content: "\25B6";
+  font-size: 0.7em;
+}
+
+fieldset {
+  margin-bottom: 15px;
+  padding: 10px;
+}
+
+legend {
+  color: var(--deep-blue);
+  font-weight: bold;
+}
+
+label {
+  display: block;
+  margin: 8px 0;
+}
+
+input,
+select,
+textarea {
+  margin-bottom: 8px;
+}
+
+/* Button base class */
+
+.button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+/* Submit button */
+
+.submit-button {
+  background-color: #2879a8;
+}
+
+/* Reset button */
+
+.reset-button {
+  background-color: #a00000;
+}
+
+/* Button hover */
+
+.button:hover {
+  background-color: #555;
+}
+
+/* Put form boxes to the right of labels */
+input[type="text"],
+input[type="email"],
+select,
+textarea {
+  display: inline-block;
+  margin-left: 10px;
+}
+
+/* Keep radio buttons and checkboxes next to their text */
+input[type="radio"],
+input[type="checkbox"] {
+  display: inline-block;
+  margin-right: 5px;
+}
+
+/* Color the buttons */
+.button {
+  padding: 8px 15px;
+  border: none;
+  border-radius: 4px;
+  color: white;
+  cursor: pointer;
+}
+
+.submit-button {
+  background-color: #2879a8;
+}
+
+.reset-button {
+  background-color: #a00000;
+}
+
+.button:hover {
+  background-color: #555;
+}
+.required {
+  color: red;
+}
+video {
+  width: 100%;
+}
+section > img {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  margin: 20px auto;
+}
+.migration-image {
+  display: block;
+  width: 100%;
+  max-width: 550px;
+  height: auto;
+  margin: 20px auto;
+}
